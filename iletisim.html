@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Soru, öneri veya hata bildirimi için iletişim formu.">
+  <title>İletişim | HTML &amp; CSS Eğitim</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="HTML ve CSS Eğitim sitesi logosu: kod parantezleri" width="40" height="40">
+        <span>HTML &amp; CSS <strong>Eğitim</strong></span>
+      </a>
+      <button class="menu-dugmesi" id="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="dersler.html">Dersler</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+        <button class="tema-dugmesi" id="tema-dugmesi" type="button" aria-label="Karanlık moda geç">
+          <span aria-hidden="true">◐</span> Tema
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="sayfa-baslik">
+      <div class="container">
+        <h1>İletişim</h1>
+        <p>Bir derste takıldın mı, hata mı buldun ya da yeni bir konu mu önermek istiyorsun? Formu doldur.</p>
+      </div>
+    </section>
+
+    <section class="container bolum iletisim-izgara">
+      <form class="form" id="iletisim-formu" action="#" method="post">
+        <div class="form-alani">
+          <label for="ad">Ad Soyad</label>
+          <input type="text" id="ad" name="ad" required minlength="3" maxlength="50" autocomplete="name" aria-describedby="ad-hata">
+          <span class="hata-mesaji" id="ad-hata"></span>
+        </div>
+
+        <div class="form-alani">
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" required autocomplete="email" aria-describedby="eposta-hata">
+          <span class="hata-mesaji" id="eposta-hata"></span>
+        </div>
+
+        <div class="form-alani">
+          <label for="konu">Konu</label>
+          <select id="konu" name="konu" required aria-describedby="konu-hata">
+            <option value="">Bir konu seçin</option>
+            <option value="soru">Ders hakkında soru</option>
+            <option value="hata">Hata bildirimi</option>
+            <option value="oneri">Yeni konu önerisi</option>
+          </select>
+          <span class="hata-mesaji" id="konu-hata"></span>
+        </div>
+
+        <div class="form-alani">
+          <label for="mesaj">Mesaj</label>
+          <textarea id="mesaj" name="mesaj" rows="6" required minlength="10" maxlength="500" aria-describedby="mesaj-hata"></textarea>
+          <span class="hata-mesaji" id="mesaj-hata"></span>
+        </div>
+
+        <button class="buton" type="submit">Gönder</button>
+        <p class="form-sonuc" id="form-sonuc" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="kart iletisim-bilgi">
+        <h2>Bu site hakkında</h2>
+        <p>Bu site, CEN303 Web Mobil Programlama dersi final projesi olarak yalnızca HTML, CSS ve JavaScript ile hazırlanmıştır.</p>
+        <p>Ders içerikleri, BTK Akademi "Web ve Mobil Programlama" eğitimi sırasında yaptığım alıştırmalardan derlenmiştir.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <p>&copy; 2026 HTML &amp; CSS Eğitim · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>İçerikler BTK Akademi eğitimi sırasında hazırlanan örneklerden derlenmiştir. <a href="https://github.com/Yusufislamkacar/cen303-html-css-egitim-sitesi">GitHub deposu</a></p>
+    </div>
+  </footer>
+</body>
+</html>

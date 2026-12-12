@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ders ayrıntısı: açıklama, kod örneği ve canlı önizleme.">
+  <title>Ders | HTML &amp; CSS Eğitim</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="HTML ve CSS Eğitim sitesi logosu: kod parantezleri" width="40" height="40">
+        <span>HTML &amp; CSS <strong>Eğitim</strong></span>
+      </a>
+      <button class="menu-dugmesi" id="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="dersler.html">Dersler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+        <button class="tema-dugmesi" id="tema-dugmesi" type="button" aria-label="Karanlık moda geç">
+          <span aria-hidden="true">◐</span> Tema
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="container bolum">
+    <a href="dersler.html" class="geri-baglanti">&larr; Tüm dersler</a>
+
+    <p class="durum" id="durum" role="status" aria-live="polite"></p>
+
+    <article class="ders-detay" id="ders-detay" hidden>
+      <header class="ders-detay-baslik">
+        <p class="etiket" id="ders-kategori"></p>
+        <h1 id="ders-baslik"></h1>
+        <p id="ders-aciklama"></p>
+        <button class="buton favori-dugmesi" id="favori-dugmesi" type="button" aria-pressed="false">Favorilere ekle</button>
+      </header>
+
+      <section class="ders-bolumu" aria-labelledby="kod-baslik">
+        <h2 id="kod-baslik">Kod örneği</h2>
+        <pre class="kod-blogu"><code id="ders-kod"></code></pre>
+      </section>
+
+      <section class="ders-bolumu" aria-labelledby="onizleme-baslik">
+        <h2 id="onizleme-baslik">Canlı önizleme</h2>
+        <iframe class="onizleme" id="ders-onizleme" title="Kod örneğinin canlı önizlemesi" sandbox=""></iframe>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <p>&copy; 2026 HTML &amp; CSS Eğitim · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>İçerikler BTK Akademi eğitimi sırasında hazırlanan örneklerden derlenmiştir. <a href="https://github.com/Yusufislamkacar/cen303-html-css-egitim-sitesi">GitHub deposu</a></p>
+    </div>
+  </footer>
+</body>
+</html>

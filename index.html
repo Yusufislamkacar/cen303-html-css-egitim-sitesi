@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML ve CSS'i BTK Akademi örnekleriyle adım adım öğrenebileceğiniz eğitim sitesi.">
+  <title>Ana Sayfa | HTML &amp; CSS Eğitim</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="HTML ve CSS Eğitim sitesi logosu: kod parantezleri" width="40" height="40">
+        <span>HTML &amp; CSS <strong>Eğitim</strong></span>
+      </a>
+      <button class="menu-dugmesi" id="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="dersler.html">Dersler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+        <button class="tema-dugmesi" id="tema-dugmesi" type="button" aria-label="Karanlık moda geç">
+          <span aria-hidden="true">◐</span> Tema
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="hero">
+      <div class="container hero-ic">
+        <h1>HTML ve CSS'i örneklerle öğren</h1>
+        <p>BTK Akademi eğitimi boyunca hazırladığım örnekleri konu konu derledim. Her derste kısa bir açıklama, kod örneği ve canlı önizleme bulacaksın.</p>
+        <div class="hero-dugmeler">
+          <a href="dersler.html" class="buton">Derslere başla</a>
+          <a href="iletisim.html" class="buton buton-ikincil">Soru sor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container bolum" aria-labelledby="konular-baslik">
+      <h2 id="konular-baslik">Konular</h2>
+      <div class="kart-izgara">
+        <article class="kart konu-karti">
+          <h3>HTML Temelleri</h3>
+          <p>Sayfa iskeleti, metin, liste, bağlantı, tablo, form ve medya etiketleri.</p>
+          <a href="dersler.html?kategori=html">Derslere git</a>
+        </article>
+        <article class="kart konu-karti">
+          <h3>CSS Seçicileri</h3>
+          <p>CSS ekleme yöntemleri, etiket, sınıf, id, sözde sınıf ve nitelik seçicileri.</p>
+          <a href="dersler.html?kategori=secici">Derslere git</a>
+        </article>
+        <article class="kart konu-karti">
+          <h3>Metin ve Bileşen Stilleri</h3>
+          <p>Paragraf, liste, tablo, form, bağlantı ve menü biçimlendirme.</p>
+          <a href="dersler.html?kategori=stil">Derslere git</a>
+        </article>
+        <article class="kart konu-karti">
+          <h3>Kutu Modeli</h3>
+          <p>Margin, padding, border, konumlandırma, z-index, taşma ve gölgeler.</p>
+          <a href="dersler.html?kategori=kutu">Derslere git</a>
+        </article>
+        <article class="kart konu-karti">
+          <h3>Sayfa Düzeni ve Responsive</h3>
+          <p>Sayfa yerleşimi, float, görsel sığdırma ve medya sorguları.</p>
+          <a href="dersler.html?kategori=duzen">Derslere git</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container bolum" aria-labelledby="nasil-baslik">
+      <h2 id="nasil-baslik">Nasıl kullanılır?</h2>
+      <ol class="adimlar">
+        <li><strong>Dersi seç:</strong> Dersler sayfasında arama yap veya kategoriye göre filtrele.</li>
+        <li><strong>Kodu incele:</strong> Ders sayfasında açıklamayı oku, kod örneğini incele.</li>
+        <li><strong>Sonucu gör:</strong> Canlı önizlemede kodun tarayıcıdaki çıktısını gör, beğendiklerini favorilere ekle.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <p>&copy; 2026 HTML &amp; CSS Eğitim · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>İçerikler BTK Akademi eğitimi sırasında hazırlanan örneklerden derlenmiştir. <a href="https://github.com/Yusufislamkacar/cen303-html-css-egitim-sitesi">GitHub deposu</a></p>
+    </div>
+  </footer>
+</body>
+</html>
