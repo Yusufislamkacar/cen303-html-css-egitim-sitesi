@@ -1,0 +1,590 @@
+[
+  {
+    "id": "html-sayfa-iskeleti",
+    "baslik": "HTML Sayfa İskeleti",
+    "kategori": "html",
+    "ozet": "Her HTML belgesinin temel yapısı: DOCTYPE, html, head ve body.",
+    "aciklama": "Bir HTML belgesi <!DOCTYPE html> bildirimiyle başlar. <html> etiketi tüm sayfayı sarar, lang niteliği sayfanın dilini belirtir. <head> bölümü tarayıcıya bilgi verir (karakter seti, sekme başlığı) ve ekranda görünmez. <body> içindeki her şey sayfada görüntülenir. h1-h6 başlıklar, p paragraf, br satır sonu içindir. title niteliği, fareyle üzerine gelindiğinde açıklama kutucuğu gösterir.",
+    "etiketler": [
+      "doctype",
+      "head",
+      "body",
+      "başlık",
+      "paragraf",
+      "title",
+      "meta"
+    ],
+    "kaynak": "HTML/temel.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Temel HTML Komutları</title>\n</head>\n<body>\n  <h1>Temel HTML Komutları</h1>\n  <h2>Head bölümü</h2>\n  <p>title: tarayıcı sekmesinde görünen başlık</p>\n  <p>meta charset: Türkçe karakterlerin doğru görünmesi için</p>\n  <h3 title=\"Açıklama kutucuğu\">Body bölümü (fareyle üzerine gel)</h3>\n  <p style=\"color: blue;\">h1 - h6 başlık etiketleri</p>\n  <p style=\"color: red;\">p paragraf etiketi</p>\n  <p>Bu satırı burada<br>br etiketiyle bölüyoruz.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "metin-bicimlendirme",
+    "baslik": "Metin Biçimlendirme",
+    "kategori": "html",
+    "ozet": "strong, em, mark, sub, sup, code, pre ve span ile metni biçimlendirme.",
+    "aciklama": "strong metni kalın yapar ve önemli olduğunu belirtir; arama motorları için anlamlıdır. i yalnızca görsel olarak italik yazar, em ise vurgu anlamı taşıyan italiktir. mark metni sarı arka planla vurgular. sub alt simge, sup üst simge yazar. code satır içi kod gösterir, pre ise metni boşluk ve satır sonlarını koruyarak olduğu gibi gösterir. span anlamı olmayan bir kapsayıcıdır; metnin bir parçasını stillendirmek için kullanılır.",
+    "etiketler": [
+      "strong",
+      "em",
+      "italik",
+      "kalın",
+      "mark",
+      "sub",
+      "sup",
+      "code",
+      "pre",
+      "span"
+    ],
+    "kaynak": "HTML/bicim.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Metin Biçimlendirme</title>\n</head>\n<body>\n  <h1>Metin Biçimlendirme</h1>\n  <p>Yeşil mavi <strong>deri</strong> <i>futbol</i> <em>topu</em></p>\n  <p>Bu cümlede bir <mark>kelime</mark> vurgulandı.</p>\n  <p>Su: H<sub>2</sub>O &nbsp; Kare: x<sup>2</sup></p>\n  <p>Satır içi kod: <code>&lt;p&gt;Merhaba&lt;/p&gt;</code></p>\n  <pre>\n  pre etiketi     boşlukları\n      ve satır sonlarını\n          korur.\n  </pre>\n  <p>Bu cümledeki <span style=\"color: blue;\">şu kısım</span> mavi.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "listeler",
+    "baslik": "Listeler",
+    "kategori": "html",
+    "ozet": "Sırasız (ul) ve sıralı (ol) listeler; start, reversed ve type nitelikleri.",
+    "aciklama": "ul sırasız (madde işaretli), ol sıralı (numaralı) liste oluşturur. Her liste elemanı li etiketiyle yazılır. ol etiketinde start numaralandırmanın başlayacağı sayıyı, reversed geriye doğru saymayı, type ise numara biçimini (1, A, a, I, i) belirler.",
+    "etiketler": [
+      "ul",
+      "ol",
+      "li",
+      "liste",
+      "start",
+      "reversed",
+      "type",
+      "madde"
+    ],
+    "kaynak": "HTML/liste.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Listeler</title>\n</head>\n<body>\n  <h1>Alışveriş Listesi</h1>\n  <h2>Sırasız liste (ul)</h2>\n  <ul>\n    <li>Elma</li>\n    <li>Portakal</li>\n    <li>Mandalina</li>\n  </ul>\n  <h2>Sıralı liste (ol), 4'ten başlıyor</h2>\n  <ol start=\"4\">\n    <li>Elma</li>\n    <li>Portakal</li>\n    <li>Mandalina</li>\n  </ol>\n  <h2>Geriye doğru sayan liste</h2>\n  <ol start=\"15\" reversed>\n    <li>Elma</li>\n    <li>Portakal</li>\n    <li>Mandalina</li>\n  </ol>\n  <h2>Roma rakamlı liste</h2>\n  <ol type=\"I\">\n    <li>Elma</li>\n    <li>Portakal</li>\n    <li>Mandalina</li>\n  </ol>\n</body>\n</html>\n"
+  },
+  {
+    "id": "baglantilar",
+    "baslik": "Bağlantılar",
+    "kategori": "html",
+    "ozet": "a etiketiyle sayfa içi, göreli ve mutlak bağlantılar oluşturma.",
+    "aciklama": "Bağlantılar a etiketi ve href niteliğiyle yazılır. href=\"#\" boş bağlantıdır, href=\"#bolum\" sayfa içindeki id'si bolum olan yere gider. Göreli adresler (index.html) aynı sitedeki dosyalara, mutlak adresler (https://...) başka sitelere gider. target=\"_blank\" bağlantıyı yeni sekmede açar.",
+    "etiketler": [
+      "a",
+      "href",
+      "link",
+      "bağlantı",
+      "target",
+      "göreli",
+      "mutlak"
+    ],
+    "kaynak": "HTML/baglanti.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Bağlantılar</title>\n</head>\n<body>\n  <h1>Bağlantılar</h1>\n  <p><a href=\"#\">Boş bağlantı</a></p>\n  <p><a href=\"#son\">Sayfa içi bağlantı (sona git)</a></p>\n  <p><a href=\"index.html\">Göreli bağlantı: ana sayfa</a></p>\n  <p><a href=\"https://www.btkakademi.gov.tr\" target=\"_blank\">Mutlak bağlantı: BTK Akademi</a></p>\n  <p style=\"margin-top: 600px;\" id=\"son\">Sayfanın sonu.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "resimler",
+    "baslik": "Resimler",
+    "kategori": "html",
+    "ozet": "img etiketi; src, alt, width ve title nitelikleri.",
+    "aciklama": "Resimler img etiketiyle eklenir; kapanış etiketi yoktur. src resmin adresini, width genişliğini belirtir. alt metni resim yüklenemediğinde görünür ve ekran okuyucular tarafından okunur, bu yüzden her resimde anlamlı bir alt metni olmalıdır. title fareyle üzerine gelindiğinde açıklama gösterir.",
+    "etiketler": [
+      "img",
+      "resim",
+      "görsel",
+      "alt",
+      "src",
+      "width",
+      "title"
+    ],
+    "kaynak": "HTML/resim.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Resimler</title>\n</head>\n<body>\n  <h1>Türk Bayrağı</h1>\n  <img src=\"img/turk-bayragi.jpg\" alt=\"Kırmızı zemin üzerinde beyaz ay ve yıldız\" width=\"300\" title=\"Türk Bayrağı\">\n  <h2>Resim bulunamazsa alt metni görünür</h2>\n  <img src=\"olmayan-resim.jpg\" alt=\"Bu resim bulunamadı\" width=\"200\">\n</body>\n</html>\n"
+  },
+  {
+    "id": "tablolar",
+    "baslik": "Tablolar",
+    "kategori": "html",
+    "ozet": "table, caption, thead, tbody, tfoot ve colspan ile tablo oluşturma.",
+    "aciklama": "Tablolar table etiketiyle oluşturulur. tr satır, th başlık hücresi, td veri hücresidir. caption tablo başlığını yazar. thead, tbody ve tfoot tabloyu başlık, gövde ve alt bilgi bölümlerine ayırır. colspan bir hücrenin birden fazla sütunu kaplamasını sağlar.",
+    "etiketler": [
+      "table",
+      "tablo",
+      "tr",
+      "td",
+      "th",
+      "caption",
+      "thead",
+      "tbody",
+      "tfoot",
+      "colspan"
+    ],
+    "kaynak": "HTML/8.3_tablo.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Tablolar</title>\n</head>\n<body>\n  <table border=\"1\">\n    <caption>Ülke Nüfusları</caption>\n    <thead>\n      <tr><th>Ülke</th><th>Nüfus</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Türkiye</td><td>85 milyon</td></tr>\n      <tr><td>Azerbaycan</td><td>10 milyon</td></tr>\n    </tbody>\n    <tfoot>\n      <tr><td colspan=\"2\">Toplam: 95 milyon</td></tr>\n    </tfoot>\n  </table>\n</body>\n</html>\n"
+  },
+  {
+    "id": "formlar",
+    "baslik": "Formlar",
+    "kategori": "html",
+    "ozet": "form ve input türleri; required, maxlength gibi doğrulama nitelikleri.",
+    "aciklama": "Formlar kullanıcıdan bilgi almak için kullanılır. action verilerin gönderileceği adresi, method gönderim yöntemini (get veya post) belirtir. input etiketinin type niteliği alanın türünü belirler: text, email, number, url gibi. required alanı zorunlu yapar, maxlength en fazla karakter sayısını sınırlar. label, alanın açıklamasıdır ve for niteliğiyle ilgili alanın id'sine bağlanır.",
+    "etiketler": [
+      "form",
+      "input",
+      "label",
+      "required",
+      "maxlength",
+      "email",
+      "submit",
+      "reset",
+      "doğrulama"
+    ],
+    "kaynak": "HTML/9.2_form.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Formlar</title>\n</head>\n<body>\n  <h1>Üye Kayıt Formu</h1>\n  <form action=\"kayit.php\" method=\"get\">\n    <label for=\"adsoyad\">Ad Soyad:</label><br>\n    <input type=\"text\" id=\"adsoyad\" name=\"adsoyad\" maxlength=\"30\" required><br><br>\n\n    <label for=\"email\">E-posta:</label><br>\n    <input type=\"email\" id=\"email\" name=\"email\" required><br><br>\n\n    <label for=\"yas\">Yaş:</label><br>\n    <input type=\"number\" id=\"yas\" name=\"yas\" min=\"1\" max=\"120\"><br><br>\n\n    <label for=\"site\">Web sitesi:</label><br>\n    <input type=\"url\" id=\"site\" name=\"site\"><br><br>\n\n    <input type=\"submit\" value=\"Gönder\">\n    <input type=\"reset\" value=\"Temizle\">\n  </form>\n</body>\n</html>\n"
+  },
+  {
+    "id": "secim-alanlari",
+    "baslik": "Onay Kutusu, Seçenek ve Açılır Liste",
+    "kategori": "html",
+    "ozet": "checkbox, radio ve select ile kullanıcıya seçim yaptırma.",
+    "aciklama": "checkbox birden fazla seçeneğin işaretlenebildiği onay kutusudur. radio ise bir gruptan yalnızca bir seçenek seçtirir; aynı gruptaki radio elemanlarının name değeri aynı olmalıdır, aksi halde hepsi birden seçilebilir. checked seçeneğin sayfa açılırken seçili gelmesini sağlar. select ve option ile açılır liste oluşturulur.",
+    "etiketler": [
+      "checkbox",
+      "radio",
+      "select",
+      "option",
+      "onay",
+      "seçenek",
+      "checked",
+      "açılır liste"
+    ],
+    "kaynak": "HTML/9.9_radyocheck.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Onay Kutusu, Seçenek ve Açılır Liste</title>\n</head>\n<body>\n  <h1>Onay Kutusu</h1>\n  <label><input type=\"checkbox\" name=\"bulten\"> Bültene abone ol</label><br>\n  <label><input type=\"checkbox\" name=\"kosullar\" checked> Koşulları kabul ediyorum</label>\n\n  <h2>Seçenek Kutusu</h2>\n  <p>Sevdiğin takım:</p>\n  <label><input type=\"radio\" name=\"takim\" value=\"rize\" checked> Rizespor</label>\n  <label><input type=\"radio\" name=\"takim\" value=\"trabzon\"> Trabzonspor</label>\n\n  <h2>Açılır Liste</h2>\n  <label for=\"sehir\">Şehir:</label>\n  <select id=\"sehir\" name=\"sehir\">\n    <option>Rize</option>\n    <option>Trabzon</option>\n    <option>İstanbul</option>\n  </select>\n</body>\n</html>\n"
+  },
+  {
+    "id": "css-ekleme-yontemleri",
+    "baslik": "CSS Ekleme Yöntemleri",
+    "kategori": "secici",
+    "ozet": "Satır içi (inline), sayfa içi (internal) ve harici (external) CSS.",
+    "aciklama": "CSS üç şekilde eklenir. Satır içi CSS, style niteliğiyle doğrudan etikete yazılır. Sayfa içi CSS, head bölümündeki style etiketine yazılır ve o sayfadaki tüm elemanlara uygulanır. Harici CSS ayrı bir .css dosyasına yazılır ve link etiketiyle eklenir; birden fazla sayfa aynı dosyayı kullanabildiği için en çok tercih edilen yöntemdir. Bu sitede de tek bir css/style.css dosyası kullanılıyor.",
+    "etiketler": [
+      "inline",
+      "internal",
+      "external",
+      "style",
+      "link",
+      "stylesheet",
+      "harici",
+      "satır içi"
+    ],
+    "kaynak": "CSS_2/2.8 - 2.10",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>CSS Ekleme Yöntemleri</title>\n  <style>\n    /* Sayfa içi (internal) CSS */\n    h1 { color: blue; }\n    h2 { color: blueviolet; font-size: 18px; }\n    p  { color: green; }\n  </style>\n</head>\n<body>\n  <!-- Harici CSS şöyle eklenir: <link rel=\"stylesheet\" href=\"style.css\"> -->\n  <h1>Ana Başlık</h1>\n  <h2>Alt Başlık</h2>\n  <p>Bu paragraf sayfa içi CSS ile yeşil.</p>\n  <p style=\"color: brown;\">Bu paragraf satır içi CSS ile kahverengi.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "css-onceligi",
+    "baslik": "CSS Öncelik Sırası",
+    "kategori": "secici",
+    "ozet": "Aynı elemana birden fazla kural uygulanırsa hangisi kazanır?",
+    "aciklama": "Satır içi stil, sayfa içi ve harici stillerden önceliklidir. Sayfa içi ve harici CSS arasında ise sonra yazılan kazanır. Seçiciler arasında da bir güç sırası vardır: id seçici sınıf seçiciden, sınıf seçici de etiket seçiciden daha güçlüdür. Aynı güçteki iki kuraldan sonra yazılan uygulanır.",
+    "etiketler": [
+      "öncelik",
+      "specificity",
+      "inline",
+      "id",
+      "class",
+      "kural",
+      "cascade"
+    ],
+    "kaynak": "CSS_2/2.11_priorit.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>CSS Öncelik Sırası</title>\n  <style>\n    p { color: rebeccapurple; }\n    .vurgu { color: green; }\n    #ozel { color: darkorange; }\n  </style>\n</head>\n<body>\n  <p>Sadece etiket seçici: mor</p>\n  <p class=\"vurgu\">Sınıf, etiketten güçlüdür: yeşil</p>\n  <p class=\"vurgu\" id=\"ozel\">id, sınıftan güçlüdür: turuncu</p>\n  <p class=\"vurgu\" id=\"ozel\" style=\"color: teal;\">Satır içi stil hepsini ezer: turkuaz</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "etiket-secici",
+    "baslik": "Etiket, Grup ve Evrensel Seçici",
+    "kategori": "secici",
+    "ozet": "Etiket adına göre seçme, virgülle gruplama ve * evrensel seçici.",
+    "aciklama": "Etiket seçici, belirtilen etiketin sayfadaki tüm örneklerini seçer (ör. h1). Seçicileri virgülle ayırarak aynı kuralı birden fazla etikete uygulayabiliriz (h1, h2). * evrensel seçicidir ve sayfadaki tüm elemanları seçer; genellikle varsayılan boşlukları sıfırlamak için kullanılır.",
+    "etiketler": [
+      "etiket",
+      "tag",
+      "grup",
+      "evrensel",
+      "universal",
+      "yıldız",
+      "seçici"
+    ],
+    "kaynak": "CSS_2/3.3 - 3.5",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Etiket, Grup ve Evrensel Seçici</title>\n  <style>\n    * { font-family: Arial, sans-serif; }\n    h1 { color: purple; }\n    h2, h3 { color: teal; }\n  </style>\n</head>\n<body>\n  <h1>Etiket seçiciyle mor</h1>\n  <h2>Grup seçiciyle turkuaz</h2>\n  <h3>Ben de grup seçiciyle turkuazım</h3>\n  <p>Evrensel seçici sayesinde her şey Arial yazı tipinde.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "id-secici",
+    "baslik": "id Seçici",
+    "kategori": "secici",
+    "ozet": "# işaretiyle tek bir elemanı id değerine göre seçme.",
+    "aciklama": "id seçici, # işaretiyle yazılır ve id niteliği o değere sahip elemanı seçer. Bir id değeri sayfada yalnızca bir kez kullanılmalıdır. Bu yüzden id seçici, tek bir elemana özel stil vermek için uygundur.",
+    "etiketler": [
+      "id",
+      "#",
+      "seçici",
+      "kimlik"
+    ],
+    "kaynak": "CSS_2/3.6_id_selector.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>id Seçici</title>\n  <style>\n    #ilk { color: red; font-size: 40px; }\n    #iki { color: purple; font-size: 20px; }\n  </style>\n</head>\n<body>\n  <h1 id=\"ilk\">id=\"ilk\" olan başlık</h1>\n  <p id=\"iki\">id=\"iki\" olan paragraf</p>\n  <h2>Bu başlığın id'si yok, etkilenmez</h2>\n</body>\n</html>\n"
+  },
+  {
+    "id": "class-secici",
+    "baslik": "class Seçici",
+    "kategori": "secici",
+    "ozet": "Nokta ile sınıf seçme ve etiket.sınıf birleşimi.",
+    "aciklama": "Sınıf seçici nokta (.) ile yazılır ve class niteliği o değeri içeren tüm elemanları seçer. id'den farklı olarak bir sınıf birden fazla elemanda kullanılabilir. p.vurgu gibi etiket ve sınıf birlikte yazıldığında yalnızca o sınıfa sahip p elemanları seçilir.",
+    "etiketler": [
+      "class",
+      "sınıf",
+      "nokta",
+      "seçici"
+    ],
+    "kaynak": "CSS_2/3.7 - 3.8",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>class Seçici</title>\n  <style>\n    .oblique { color: hotpink; font-style: oblique; }\n    p.vurgu { background-color: yellow; }\n  </style>\n</head>\n<body>\n  <p class=\"oblique\">class=\"oblique\" atanmış paragraf</p>\n  <h3 class=\"oblique\">Aynı sınıf başlıkta da çalışır</h3>\n  <p class=\"vurgu\">p.vurgu: sadece vurgu sınıflı paragraflar</p>\n  <h3 class=\"vurgu\">Bu bir h3 olduğu için sarı olmaz</h3>\n</body>\n</html>\n"
+  },
+  {
+    "id": "sozde-siniflar",
+    "baslik": "Sözde Sınıflar (:hover, :visited)",
+    "kategori": "secici",
+    "ozet": "Elemanın durumuna göre stil: :link, :visited, :hover, :active.",
+    "aciklama": "Sözde sınıflar, elemanı bulunduğu duruma göre seçer. Bağlantılarda :link ziyaret edilmemiş, :visited ziyaret edilmiş, :hover fare üzerindeyken, :active tıklandığı an durumunu seçer. :hover yalnızca bağlantılarda değil, her elemanda kullanılabilir.",
+    "etiketler": [
+      "hover",
+      "visited",
+      "active",
+      "link",
+      "sözde sınıf",
+      "pseudo-class"
+    ],
+    "kaynak": "CSS_2/3.9_pseude-class-selector.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Sözde Sınıflar (:hover, :visited)</title>\n  <style>\n    a { font-family: Verdana, sans-serif; font-size: 16px; }\n    a:link { color: blue; }\n    a:visited { color: purple; }\n    a:hover { color: cadetblue; }\n    a:active { color: red; }\n\n    #kutu {\n      width: 200px;\n      height: 100px;\n      margin-top: 16px;\n      border: 2px solid darkcyan;\n    }\n    #kutu:hover {\n      background-color: black;\n      color: white;\n      border: 2px dashed darkorchid;\n    }\n  </style>\n</head>\n<body>\n  <a href=\"#\">Ana Sayfa</a><br>\n  <a href=\"#\">Ben Kimim</a><br>\n  <a href=\"#\">İletişim</a>\n  <div id=\"kutu\">Fareyle üzerime gel</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "sozde-elemanlar",
+    "baslik": "Sözde Elemanlar (::first-letter)",
+    "kategori": "secici",
+    "ozet": "Elemanın bir parçasını seçme: ::first-letter, ::first-line, ::before.",
+    "aciklama": "Sözde elemanlar iki nokta (::) ile yazılır ve bir elemanın belirli bir kısmını seçer. ::first-letter ilk harfi, ::first-line ilk satırı seçer. ::before ve ::after ise content özelliğiyle elemanın önüne veya arkasına içerik ekler.",
+    "etiketler": [
+      "first-letter",
+      "first-line",
+      "before",
+      "after",
+      "sözde eleman",
+      "pseudo-element"
+    ],
+    "kaynak": "CSS_2/3.10_pseude-element-selector.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Sözde Elemanlar (::first-letter)</title>\n  <style>\n    p::first-letter {\n      font-family: Verdana, sans-serif;\n      color: green;\n      font-size: 35px;\n    }\n    p::first-line { color: hotpink; }\n    h2::before { content: \"★ \"; color: orange; }\n  </style>\n</head>\n<body>\n  <h2>Başlığın önüne yıldız eklendi</h2>\n  <p>Bu paragrafın ilk harfi büyük ve yeşil, ilk satırı ise pembe.\n  Pencereyi daraltırsan ilk satırın nerede bittiği değişir ve\n  pembe kısım da onunla birlikte değişir.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "nitelik-secici",
+    "baslik": "Nitelik Seçici",
+    "kategori": "secici",
+    "ozet": "Elemanları niteliklerine göre seçme: input[type=\"text\"].",
+    "aciklama": "Nitelik seçici köşeli parantezle yazılır ve belirli bir niteliğe veya nitelik değerine sahip elemanları seçer. input[type=\"text\"] yalnızca metin kutularını seçer; sayı alanı veya düğmeler etkilenmez. :focus ile birlikte kullanıldığında alana tıklanınca stil değişir.",
+    "etiketler": [
+      "nitelik",
+      "attribute",
+      "type",
+      "input",
+      "focus",
+      "köşeli parantez"
+    ],
+    "kaynak": "CSS_2/3.11_attribute_selector.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Nitelik Seçici</title>\n  <style>\n    input[type=\"text\"] { background-color: pink; }\n    input[type=\"text\"]:focus { background-color: powderblue; }\n  </style>\n</head>\n<body>\n  <form>\n    Ad Soyad: <input type=\"text\"><br><br>\n    Yaş: <input type=\"number\"><br><br>\n    <input type=\"submit\" value=\"Gönder\">\n    <input type=\"reset\" value=\"Temizle\">\n  </form>\n  <p>Sadece metin kutusu pembe; tıklayınca mavi oluyor.</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "metin-stilleri",
+    "baslik": "Metin Stilleri",
+    "kategori": "stil",
+    "ozet": "Yazı tipi, boyut, kalınlık, büyük-küçük harf, harf ve kelime aralığı.",
+    "aciklama": "font-family yazı tipini, font-size boyutunu, font-weight kalınlığını, font-style italikliği belirler. font-variant: small-caps küçük harfleri küçük boyutlu büyük harf olarak gösterir. text-transform metni büyük ya da küçük harfe çevirir, text-decoration altını veya üstünü çizer. letter-spacing harfler, word-spacing kelimeler arasındaki boşluğu ayarlar.",
+    "etiketler": [
+      "font",
+      "font-family",
+      "font-size",
+      "font-weight",
+      "text-transform",
+      "text-decoration",
+      "letter-spacing",
+      "word-spacing",
+      "yazı tipi"
+    ],
+    "kaynak": "CSS_2/4.3_text-styles.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Metin Stilleri</title>\n  <style>\n    p { font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 16px; }\n    .kalin { font-weight: bold; color: crimson; }\n    .italik { font-style: italic; }\n    .kucuk-buyuk { font-variant: small-caps; }\n    .buyuk-harf { text-transform: uppercase; }\n    .bas-harf { text-transform: capitalize; }\n    .alti-cizili { text-decoration: underline; }\n    .ustu-cizili { text-decoration: line-through; }\n    .aralikli { letter-spacing: 4px; word-spacing: 12px; }\n  </style>\n</head>\n<body>\n  <p class=\"kalin\">font-weight: bold ile kalın yazı</p>\n  <p class=\"italik\">font-style: italic ile eğik yazı</p>\n  <p class=\"kucuk-buyuk\">font-variant: small-caps ile yazı</p>\n  <p class=\"buyuk-harf\">text-transform: uppercase</p>\n  <p class=\"bas-harf\">text-transform: capitalize her kelimenin baş harfi</p>\n  <p class=\"alti-cizili\">text-decoration: underline</p>\n  <p class=\"ustu-cizili\">text-decoration: line-through</p>\n  <p class=\"aralikli\">harf ve kelime aralığı açıldı</p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "liste-stilleri",
+    "baslik": "Liste Stilleri",
+    "kategori": "stil",
+    "ozet": "list-style-type ile madde işaretlerini değiştirme.",
+    "aciklama": "list-style-type liste madde işaretinin biçimini belirler: disc, circle, square, decimal, lower-alpha, upper-roman gibi. none değeri madde işaretlerini kaldırır; menü yaparken listelerden bu şekilde yararlanılır.",
+    "etiketler": [
+      "list-style",
+      "list-style-type",
+      "madde işareti",
+      "liste",
+      "ul",
+      "ol"
+    ],
+    "kaynak": "CSS_2/4.7_list-styles.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Liste Stilleri</title>\n  <style>\n    .harf { list-style-type: lower-alpha; }\n    .kare { list-style-type: square; }\n    .roma { list-style-type: upper-roman; }\n    .yok { list-style-type: none; padding-left: 0; }\n  </style>\n</head>\n<body>\n  <ul class=\"harf\"><li>lower-alpha</li><li>ikinci</li><li>üçüncü</li></ul>\n  <ul class=\"kare\"><li>square</li><li>ikinci</li><li>üçüncü</li></ul>\n  <ul class=\"roma\"><li>upper-roman</li><li>ikinci</li><li>üçüncü</li></ul>\n  <ul class=\"yok\"><li>none: madde işareti yok</li><li>ikinci</li><li>üçüncü</li></ul>\n</body>\n</html>\n"
+  },
+  {
+    "id": "tablo-stilleri",
+    "baslik": "Tablo Stilleri",
+    "kategori": "stil",
+    "ozet": "border-collapse, hücre kenarlıkları ve satır renkleriyle tablo tasarımı.",
+    "aciklama": "border-collapse: collapse hücre kenarlıklarını tek çizgide birleştirir. th ve td seçicileriyle başlık ve veri hücrelerine ayrı stiller verilebilir. tr:nth-child(even) çift satırları seçer; satırları sırayla renklendirmek tabloyu okumayı kolaylaştırır.",
+    "etiketler": [
+      "tablo",
+      "table",
+      "border-collapse",
+      "th",
+      "td",
+      "nth-child",
+      "kenarlık"
+    ],
+    "kaynak": "CSS_2/6.4_table.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Tablo Stilleri</title>\n  <style>\n    table {\n      width: 100%;\n      font-family: Georgia, serif;\n      border: 3px solid brown;\n      border-collapse: collapse;\n    }\n    th { background-color: royalblue; color: white; padding: 8px; }\n    td { padding: 8px; border: 1px dashed pink; }\n    tr:nth-child(even) { background-color: lavender; }\n  </style>\n</head>\n<body>\n  <table>\n    <tr><th>Ad Soyad</th><th>Şehir</th><th>Yaş</th></tr>\n    <tr><td>Ayşe Yılmaz</td><td>Rize</td><td>21</td></tr>\n    <tr><td>Mehmet Kaya</td><td>Trabzon</td><td>23</td></tr>\n    <tr><td>Zeynep Demir</td><td>İstanbul</td><td>22</td></tr>\n    <tr><td>Ali Çelik</td><td>Ankara</td><td>24</td></tr>\n  </table>\n</body>\n</html>\n"
+  },
+  {
+    "id": "form-stilleri",
+    "baslik": "Form Stilleri",
+    "kategori": "stil",
+    "ozet": "Form kutusu, metin alanları ve :focus durumunu biçimlendirme.",
+    "aciklama": "Form elemanları da diğer elemanlar gibi border, padding, margin ve background ile biçimlendirilir. border-radius kutunun köşelerini yuvarlatır. input:focus seçicisi, kullanıcı alana tıkladığında görünümü değiştirerek hangi alanda olduğunu belli eder.",
+    "etiketler": [
+      "form",
+      "input",
+      "focus",
+      "border-radius",
+      "padding",
+      "stil"
+    ],
+    "kaynak": "CSS_2/6.5_forms.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Form Stilleri</title>\n  <style>\n    body { font-family: Verdana, sans-serif; }\n    #form {\n      max-width: 320px;\n      padding: 20px;\n      border: 2px solid darkorchid;\n      border-radius: 10px;\n      background-color: lavender;\n    }\n    label { display: block; margin-top: 10px; font-weight: bold; }\n    input {\n      width: 100%;\n      box-sizing: border-box;\n      padding: 6px;\n      border: 2px dashed darkgoldenrod;\n    }\n    input:focus { background-color: powderblue; }\n  </style>\n</head>\n<body>\n  <form id=\"form\">\n    <label for=\"ad\">Ad Soyad</label>\n    <input type=\"text\" id=\"ad\">\n    <label for=\"yas\">Yaş</label>\n    <input type=\"number\" id=\"yas\">\n    <br><br>\n    <input type=\"submit\" value=\"Gönder\">\n  </form>\n</body>\n</html>\n"
+  },
+  {
+    "id": "baglanti-stilleri",
+    "baslik": "Bağlantı Stilleri",
+    "kategori": "stil",
+    "ozet": "Bağlantıların alt çizgisini kaldırma ve durumlara göre renk verme.",
+    "aciklama": "text-decoration: none bağlantıların varsayılan alt çizgisini kaldırır. :link, :visited, :hover ve :active ile her durum için farklı renk verilir. Bu sıranın korunması önemlidir; aksi halde :hover gibi kurallar sonraki kurallar tarafından ezilebilir.",
+    "etiketler": [
+      "link",
+      "a",
+      "hover",
+      "visited",
+      "text-decoration",
+      "nav",
+      "bağlantı"
+    ],
+    "kaynak": "CSS_2/6.6_link-styles.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Bağlantı Stilleri</title>\n  <style>\n    nav {\n      padding: 10px;\n      border: 2px solid powderblue;\n      border-radius: 10px;\n      background-color: papayawhip;\n      text-align: center;\n    }\n    a { font-family: Verdana, sans-serif; font-size: 14px; text-decoration: none; }\n    a:link { color: green; }\n    a:visited { color: purple; }\n    a:hover { color: black; text-decoration: underline; }\n    a:active { color: red; }\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Ana Sayfa</a> |\n    <a href=\"#\">Ürünlerimiz</a> |\n    <a href=\"#\">Biz Kimiz</a> |\n    <a href=\"#\">İletişim</a>\n  </nav>\n</body>\n</html>\n"
+  },
+  {
+    "id": "menu-yapimi",
+    "baslik": "Liste ile Menü Yapımı",
+    "kategori": "stil",
+    "ozet": "ul ve li elemanlarından yatay bir gezinme menüsü oluşturma.",
+    "aciklama": "Menüler genellikle ul listesiyle yazılır. list-style-type: none madde işaretlerini kaldırır, li elemanlarına float: left verilerek yan yana dizilir. Bugün aynı sonuç ul elemanına display: flex vererek daha kolay elde edilir; bu sitenin üst menüsü de Flexbox ile yapıldı.",
+    "etiketler": [
+      "menü",
+      "nav",
+      "ul",
+      "li",
+      "float",
+      "flex",
+      "gezinme"
+    ],
+    "kaynak": "CSS_2/6.7_menu.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Liste ile Menü Yapımı</title>\n  <style>\n    ul { list-style-type: none; margin: 0; padding: 0; }\n    li {\n      float: left;\n      width: 100px;\n      margin: 5px;\n      padding: 5px;\n      border: 3px solid olivedrab;\n      border-radius: 5px;\n      text-align: center;\n    }\n    a:link, a:visited { color: darkorange; text-decoration: none; }\n    a:hover { color: red; text-decoration: underline; }\n  </style>\n</head>\n<body>\n  <ul>\n    <li><a href=\"#\">Ana Sayfa</a></li>\n    <li><a href=\"#\">Ürünler</a></li>\n    <li><a href=\"#\">Biz Kimiz</a></li>\n    <li><a href=\"#\">İletişim</a></li>\n  </ul>\n</body>\n</html>\n"
+  },
+  {
+    "id": "kenarlik",
+    "baslik": "Kenarlık (border)",
+    "kategori": "kutu",
+    "ozet": "border-style, border-width ve border-color; dört kenara ayrı değer verme.",
+    "aciklama": "Her eleman bir kutudur ve kenarlığı varsayılan olarak görünmez (border-style: none). border-style kenarlık biçimini (solid, dotted, dashed, double), border-width kalınlığını, border-color rengini belirler. Bu üç özellik border: 5px solid blue şeklinde tek satırda da yazılabilir. Dört değer verilirse sırasıyla üst, sağ, alt ve sol kenara uygulanır.",
+    "etiketler": [
+      "border",
+      "kenarlık",
+      "border-style",
+      "border-width",
+      "border-color",
+      "solid",
+      "dashed",
+      "dotted"
+    ],
+    "kaynak": "CSS_2/5.3_box.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Kenarlık (border)</title>\n  <style>\n    #kutu1 {\n      border-style: solid;\n      border-width: 5px;\n      border-color: blue;\n      margin-bottom: 20px;\n    }\n    #kutu2 {\n      border-style: solid dotted dashed double;\n      border-width: 5px 10px 15px 20px;\n      border-color: red purple black blue;\n    }\n  </style>\n</head>\n<body>\n  <div id=\"kutu1\">Tüm kenarları aynı: 5px solid blue</div>\n  <div id=\"kutu2\">Her kenarı farklı: üst, sağ, alt, sol</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "ic-bosluk-padding",
+    "baslik": "İç Boşluk (padding)",
+    "kategori": "kutu",
+    "ozet": "İçerik ile kenarlık arasındaki boşluğu ayarlama.",
+    "aciklama": "padding, içerik ile kenarlık arasındaki boşluktur. padding: 20px dört yöne aynı boşluğu verir. padding: 10px 20px 30px 40px sırasıyla üst, sağ, alt ve sol boşlukları belirler. Tek bir yön için padding-top, padding-right, padding-bottom ve padding-left kullanılır.",
+    "etiketler": [
+      "padding",
+      "iç boşluk",
+      "kutu modeli",
+      "box model"
+    ],
+    "kaynak": "CSS_2/5.5_box-padding.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>İç Boşluk (padding)</title>\n  <style>\n    div { width: 300px; border: 2px solid; margin-bottom: 16px; }\n    #kutu1 { padding: 20px; }\n    #kutu2 { padding: 10px 20px 30px 40px; }\n    #kutu3 { padding-top: 40px; }\n  </style>\n</head>\n<body>\n  <div id=\"kutu1\">padding: 20px (dört yön eşit)</div>\n  <div id=\"kutu2\">padding: 10px 20px 30px 40px</div>\n  <div id=\"kutu3\">padding-top: 40px (sadece üst)</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "dis-bosluk-margin",
+    "baslik": "Dış Boşluk (margin)",
+    "kategori": "kutu",
+    "ozet": "Kutunun çevresindeki elemanlarla arasındaki boşluğu ayarlama.",
+    "aciklama": "margin, kutunun kenarlığının dışında kalan ve onu diğer elemanlardan ayıran boşluktur. Yazımı padding ile aynıdır: tek değer dört yöne, dört değer saat yönünde üst, sağ, alt ve sola uygulanır. margin: auto genişliği belli olan bir kutuyu yatayda ortalar.",
+    "etiketler": [
+      "margin",
+      "dış boşluk",
+      "auto",
+      "ortalama",
+      "kutu modeli"
+    ],
+    "kaynak": "CSS_2/5.6_box-margin.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Dış Boşluk (margin)</title>\n  <style>\n    #kutu1 {\n      padding: 20px;\n      border: 2px solid blue;\n      margin: 30px 40px 50px 70px;\n    }\n    #kutu2 {\n      padding: 20px;\n      border: 2px dotted red;\n      margin: 20px;\n    }\n    #kutu3 {\n      width: 200px;\n      padding: 20px;\n      border: 2px dashed green;\n      margin: 0 auto;\n    }\n  </style>\n</head>\n<body>\n  <div id=\"kutu1\">margin: 30px 40px 50px 70px</div>\n  <div id=\"kutu2\">margin: 20px</div>\n  <div id=\"kutu3\">margin: 0 auto ile ortalandım</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "konumlandirma",
+    "baslik": "Konumlandırma (position)",
+    "kategori": "kutu",
+    "ozet": "relative, absolute ve fixed ile elemanları konumlandırma.",
+    "aciklama": "Elemanlar varsayılan olarak position: static'tir ve top, left gibi değerlerden etkilenmez. relative, elemanı normal yerine göre kaydırır. absolute, elemanı en yakın konumlandırılmış (position değeri static olmayan) üst elemanın içine göre yerleştirir; bu yüzden dıştaki kutuya position: relative vermek gerekir. fixed ise elemanı pencereye sabitler, sayfa kaydırılsa bile yerinde kalır.",
+    "etiketler": [
+      "position",
+      "relative",
+      "absolute",
+      "fixed",
+      "static",
+      "top",
+      "left",
+      "konum"
+    ],
+    "kaynak": "CSS_2/5.9_box-position.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Konumlandırma (position)</title>\n  <style>\n    div { border: 3px solid; padding: 6px; }\n    #goreli {\n      width: 200px;\n      position: relative;\n      left: 50px;\n      background-color: lightblue;\n    }\n    #dis-kutu {\n      width: 300px;\n      height: 150px;\n      margin-top: 20px;\n      position: relative;\n      background-color: lightyellow;\n    }\n    #ic-kutu {\n      width: 120px;\n      position: absolute;\n      right: 10px;\n      bottom: 10px;\n      background-color: salmon;\n    }\n    #sabit {\n      position: fixed;\n      right: 0;\n      bottom: 0;\n      background-color: lightgreen;\n    }\n  </style>\n</head>\n<body>\n  <div id=\"goreli\">relative: 50px sağa kaydı</div>\n  <div id=\"dis-kutu\">\n    Dış kutu (relative)\n    <div id=\"ic-kutu\">absolute: sağ alt köşe</div>\n  </div>\n  <div id=\"sabit\">fixed: pencerenin sağ altı</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "z-index",
+    "baslik": "Katman Sırası (z-index)",
+    "kategori": "kutu",
+    "ozet": "Üst üste gelen elemanlardan hangisinin önde duracağını belirleme.",
+    "aciklama": "Konumlandırılmış elemanlar üst üste gelebilir. z-index değeri büyük olan eleman önde, küçük olan arkada görünür. z-index yalnızca position değeri static olmayan elemanlarda çalışır.",
+    "etiketler": [
+      "z-index",
+      "katman",
+      "position",
+      "üst üste"
+    ],
+    "kaynak": "CSS_2/5.10_box-zindex.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Katman Sırası (z-index)</title>\n  <style>\n    div {\n      position: absolute;\n      width: 150px;\n      height: 100px;\n      padding: 6px;\n      border: 3px solid black;\n      color: white;\n    }\n    #mavi { background-color: blue; left: 20px; top: 20px; z-index: 1; }\n    #kirmizi { background-color: red; left: 80px; top: 60px; z-index: 3; }\n    #yesil { background-color: green; left: 140px; top: 100px; z-index: 2; }\n  </style>\n</head>\n<body>\n  <div id=\"mavi\">z-index: 1</div>\n  <div id=\"kirmizi\">z-index: 3 (en önde)</div>\n  <div id=\"yesil\">z-index: 2</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "tasma-overflow",
+    "baslik": "Taşma (overflow)",
+    "kategori": "kutu",
+    "ozet": "İçerik kutuya sığmadığında ne olacağını belirleme.",
+    "aciklama": "Kutunun yüksekliği sabitse ve içerik sığmazsa taşma olur. overflow: visible (varsayılan) içeriği kutunun dışına taşırır, hidden taşan kısmı gizler, auto yalnızca gerektiğinde kaydırma çubuğu ekler, scroll ise kaydırma çubuğunu her zaman gösterir.",
+    "etiketler": [
+      "overflow",
+      "taşma",
+      "hidden",
+      "auto",
+      "scroll",
+      "visible",
+      "kaydırma"
+    ],
+    "kaynak": "CSS_2/5.12_box-overflow.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Taşma (overflow)</title>\n  <style>\n    .kutu {\n      display: inline-block;\n      vertical-align: top;\n      width: 120px;\n      height: 100px;\n      margin: 0 10px 60px 0;\n      border: 3px solid hotpink;\n    }\n    #gorunur { overflow: visible; }\n    #gizli { overflow: hidden; }\n    #otomatik { overflow: auto; }\n  </style>\n</head>\n<body>\n  <div class=\"kutu\" id=\"gorunur\"><b>visible</b> Bu kutunun içeriği sığmadığı için dışarı taşıyor ve aşağı doğru devam ediyor.</div>\n  <div class=\"kutu\" id=\"gizli\"><b>hidden</b> Bu kutunun içeriği sığmadığı için taşan kısım gizleniyor ve görünmüyor.</div>\n  <div class=\"kutu\" id=\"otomatik\"><b>auto</b> Bu kutunun içeriği sığmadığı için kaydırma çubuğu ekleniyor, kaydırarak oku.</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "kose-golge",
+    "baslik": "Köşe Yuvarlama ve Gölge",
+    "kategori": "kutu",
+    "ozet": "border-radius ile yuvarlak köşeler, box-shadow ile gölge.",
+    "aciklama": "border-radius kutunun köşelerini yuvarlatır; 50% değeri kare bir kutuyu daireye çevirir. box-shadow kutuya gölge ekler. Değerler sırasıyla yatay kayma, dikey kayma, bulanıklık ve renktir: box-shadow: 15px 5px 10px gray.",
+    "etiketler": [
+      "border-radius",
+      "box-shadow",
+      "gölge",
+      "köşe",
+      "yuvarlak",
+      "daire"
+    ],
+    "kaynak": "CSS_2/5.13 - 5.14",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Köşe Yuvarlama ve Gölge</title>\n  <style>\n    .kutu {\n      display: inline-block;\n      width: 110px;\n      height: 110px;\n      margin: 15px;\n      padding: 10px;\n      border: 3px solid hotpink;\n    }\n    #yuvarlak { border-radius: 10px; }\n    #daire { border-radius: 50%; }\n    #golgeli { border-radius: 10px; box-shadow: 15px 5px 10px gold; }\n  </style>\n</head>\n<body>\n  <div class=\"kutu\" id=\"yuvarlak\">border-radius: 10px</div>\n  <div class=\"kutu\" id=\"daire\">border-radius: 50%</div>\n  <div class=\"kutu\" id=\"golgeli\">box-shadow ile gölge</div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "float",
+    "baslik": "Float ile Metin Kaydırma",
+    "kategori": "duzen",
+    "ozet": "Resmi sağa veya sola yaslayıp metnin etrafından akmasını sağlama.",
+    "aciklama": "float: right veya float: left bir elemanı sağa ya da sola yaslar; ardından gelen metin onun etrafından akar. Gazete düzenindeki resimli yazılar bu şekilde yapılır. clear: both ise bir elemanın float edilmiş elemanların yanına değil altına geçmesini sağlar.",
+    "etiketler": [
+      "float",
+      "clear",
+      "resim",
+      "metin kaydırma",
+      "yaslama"
+    ],
+    "kaynak": "CSS_2/5.15_box-float.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Float ile Metin Kaydırma</title>\n  <style>\n    img {\n      width: 200px;\n      float: right;\n      margin: 0 0 10px 15px;\n    }\n    p { font-family: Arial, sans-serif; line-height: 1.5; }\n  </style>\n</head>\n<body>\n  <p>\n    <img src=\"img/turk-bayragi.jpg\" alt=\"Türk bayrağı\">\n    Resim float: right ile sağa yaslandı ve bu metin onun etrafından akıyor.\n    Türk bayrağı kırmızı zemin üzerinde beyaz ay ve yıldızdan oluşur.\n    Metin uzadıkça resmin altına geçer ve sayfanın tamamını kullanmaya devam eder.\n    Bu yöntem gazete ve dergi düzenlerinde resimli yazılar için sıkça kullanılır.\n    Daha fazla metin ekleyerek resmin altına nasıl geçtiğini gözlemleyebilirsin.\n    Float, eski sayfa düzenlerinde sütun oluşturmak için de kullanılırdı.\n  </p>\n</body>\n</html>\n"
+  },
+  {
+    "id": "sayfa-duzeni",
+    "baslik": "Temel Sayfa Düzeni",
+    "kategori": "duzen",
+    "ozet": "Logo, menü, içerik, yan menü ve alt bilgiden oluşan klasik sayfa planı.",
+    "aciklama": "Klasik bir sayfa; logo, ana menü, içerik, yan menü ve alt bilgi bölümlerinden oluşur. Bu örnekte içerik %70, yan menü %30 genişlik alıp float: left ile yan yana dizildi. box-sizing: border-box, kenarlık ve iç boşluğu genişliğe dahil ederek yüzdelerin taşmadan toplamda %100 olmasını sağlar. Aynı düzen bugün CSS Grid ile daha kolay kurulur.",
+    "etiketler": [
+      "layout",
+      "sayfa düzeni",
+      "header",
+      "aside",
+      "footer",
+      "box-sizing",
+      "float"
+    ],
+    "kaynak": "CSS_2/7.4_layout.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Temel Sayfa Düzeni</title>\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    #kapsayici { width: 90%; margin: 10px auto; border: 3px solid palevioletred; }\n    header, nav, footer { height: 50px; padding: 12px; }\n    header { border: 1px dashed green; }\n    nav { border: 1px dashed firebrick; }\n    section {\n      float: left;\n      width: 70%;\n      min-height: 150px;\n      padding: 12px;\n      background-color: lightgray;\n    }\n    aside {\n      float: left;\n      width: 30%;\n      min-height: 150px;\n      padding: 12px;\n      background-color: plum;\n    }\n    footer { clear: both; background-color: ivory; border: 1px dashed indigo; }\n  </style>\n</head>\n<body>\n  <div id=\"kapsayici\">\n    <header>LOGO</header>\n    <nav>ANA MENÜ</nav>\n    <section>İÇERİK (%70)</section>\n    <aside>YAN MENÜ (%30)</aside>\n    <footer>ALT BİLGİ</footer>\n  </div>\n</body>\n</html>\n"
+  },
+  {
+    "id": "object-fit",
+    "baslik": "Görsel Sığdırma (object-fit)",
+    "kategori": "duzen",
+    "ozet": "Resmin kutuya nasıl sığacağını belirleme: cover, contain, fill.",
+    "aciklama": "Bir resme oranından farklı bir genişlik ve yükseklik verilirse resim bozulur. object-fit bunu kontrol eder: fill (varsayılan) resmi uzatır, contain resmin tamamını oranını bozmadan sığdırır, cover kutuyu tamamen doldurur ve taşan kısmı kırpar.",
+    "etiketler": [
+      "object-fit",
+      "cover",
+      "contain",
+      "fill",
+      "resim",
+      "görsel",
+      "oran"
+    ],
+    "kaynak": "CSS_2/8.5_object-fitting.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Görsel Sığdırma (object-fit)</title>\n  <style>\n    figure { display: inline-block; margin: 8px; font-family: Arial, sans-serif; }\n    img {\n      width: 200px;\n      height: 80px;\n      border: 2px solid green;\n      background-color: #eee;\n    }\n    .fill { object-fit: fill; }\n    .contain { object-fit: contain; }\n    .cover { object-fit: cover; }\n  </style>\n</head>\n<body>\n  <figure>\n    <img class=\"fill\" src=\"img/turk-bayragi.jpg\" alt=\"Uzatılmış Türk bayrağı\">\n    <figcaption>fill: uzatıldı</figcaption>\n  </figure>\n  <figure>\n    <img class=\"contain\" src=\"img/turk-bayragi.jpg\" alt=\"Kutuya sığdırılmış Türk bayrağı\">\n    <figcaption>contain: tamamı sığdı</figcaption>\n  </figure>\n  <figure>\n    <img class=\"cover\" src=\"img/turk-bayragi.jpg\" alt=\"Kırpılmış Türk bayrağı\">\n    <figcaption>cover: kırpıldı</figcaption>\n  </figure>\n</body>\n</html>\n"
+  },
+  {
+    "id": "responsive-izgara",
+    "baslik": "Responsive Izgara ve Medya Sorgusu",
+    "kategori": "duzen",
+    "ozet": "12 sütunlu ızgara ve @media ile ekran boyutuna uyum sağlama.",
+    "aciklama": "Sayfa 12 sütuna bölünür ve her kutuya kaç sütun kaplayacağı sınıfla verilir (col-3 = %25, col-9 = %75). [class*=\"col-\"] seçicisi adında col- geçen tüm sınıfları seçer. @media (max-width: 600px) medya sorgusu ekran 600 pikselden darsa kutuları %100 genişliğe çekerek alt alta dizer. Meta viewport etiketi mobil cihazlarda bunun doğru çalışması için gereklidir. Önizleme penceresi dar olduğunda kutuların alt alta geçtiğini görebilirsin.",
+    "etiketler": [
+      "responsive",
+      "media",
+      "medya sorgusu",
+      "ızgara",
+      "grid",
+      "viewport",
+      "sütun",
+      "mobil"
+    ],
+    "kaynak": "CSS_2/8.9_responsive.html",
+    "kod": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Responsive Izgara ve Medya Sorgusu</title>\n  <style>\n    * { box-sizing: border-box; margin: 0; }\n    .col-3 { width: 25%; }\n    .col-4 { width: 33.33%; }\n    .col-9 { width: 75%; }\n    [class*=\"col-\"] {\n      float: left;\n      padding: 12px;\n      border: 1px solid red;\n      font-family: Arial, sans-serif;\n    }\n    .satir::after { content: \"\"; display: table; clear: both; }\n\n    @media (max-width: 600px) {\n      [class*=\"col-\"] { width: 100%; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"satir\">\n    <div class=\"col-3\">Logo</div>\n    <div class=\"col-9\">Ana Menü</div>\n  </div>\n  <div class=\"satir\">\n    <div class=\"col-9\">İçerik</div>\n    <div class=\"col-3\">Yan Menü</div>\n  </div>\n  <div class=\"satir\">\n    <div class=\"col-4\">Sol Alt</div>\n    <div class=\"col-4\">Orta Alt</div>\n    <div class=\"col-4\">Sağ Alt</div>\n  </div>\n</body>\n</html>\n"
+  }
+]

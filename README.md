@@ -16,9 +16,10 @@ html-css-egitim-sitesi/
 ├── ders.html         Ders detayı (?id= ile seçilir)
 ├── iletisim.html     İletişim formu
 ├── css/style.css     Tek harici stil dosyası
-├── js/app.js         Tüm JavaScript kodu
-├── data/dersler.json Ders içerikleri (fetch ile okunur)
-└── img/              Görseller
+├── js/tema.js        Kayıtlı temayı sayfa çizilmeden uygular
+├── js/app.js         Menü, tema, ders listesi, ders detayı, favoriler, form
+├── data/dersler.json 33 ders (fetch ile okunur)
+└── img/              Logo ve ders görselleri
 ```
 
 ## Sayfalar
@@ -38,7 +39,20 @@ _(eklenecek)_
 
 ## Kullanılan API / veri
 
-_(eklenecek)_
+Harici bir API kullanılmadı; API anahtarı yoktur. Ders içerikleri projedeki `data/dersler.json` dosyasındadır ve `fetch` + `async/await` ile okunur. Her ders şu alanlardan oluşur:
+
+| Alan | Açıklama |
+|---|---|
+| `id` | Ders adresinde kullanılan kimlik (`ders.html?id=kenarlik`) |
+| `baslik`, `ozet`, `aciklama` | Kartta ve ders sayfasında görünen metinler |
+| `kategori` | `html`, `secici`, `stil`, `kutu`, `duzen` |
+| `etiketler` | Aramada kullanılan anahtar kelimeler |
+| `kaynak` | Dersin dayandığı BTK Akademi alıştırma dosyası |
+| `kod` | Kod örneği; ders sayfasında hem metin olarak hem de canlı önizlemede gösterilir |
+
+`localStorage` iki bilgi saklar: tema tercihi (`tema`) ve favori dersler (`favoriDersler`).
+
+İletişim formu bir sunucuya veri göndermez; doğrulama ve geri bildirim tarayıcıda yapılır.
 
 ## Ekran görüntüleri
 

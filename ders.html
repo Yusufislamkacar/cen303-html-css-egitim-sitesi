@@ -7,6 +7,7 @@
   <title>Ders | HTML &amp; CSS Eğitim</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -46,6 +47,7 @@
         <p class="etiket" id="ders-kategori"></p>
         <h1 id="ders-baslik"></h1>
         <p id="ders-aciklama"></p>
+        <p class="ders-kaynak">BTK Akademi kaynak dosyası: <code id="ders-kaynak"></code></p>
         <button class="buton favori-dugmesi" id="favori-dugmesi" type="button" aria-pressed="false">Favorilere ekle</button>
       </header>
 
@@ -56,7 +58,7 @@
 
       <section class="ders-bolumu" aria-labelledby="onizleme-baslik">
         <h2 id="onizleme-baslik">Canlı önizleme</h2>
-        <iframe class="onizleme" id="ders-onizleme" title="Kod örneğinin canlı önizlemesi" sandbox=""></iframe>
+        <iframe class="onizleme" id="ders-onizleme" title="Kod örneğinin canlı önizlemesi" sandbox="allow-same-origin"></iframe>
       </section>
     </article>
   </main>
