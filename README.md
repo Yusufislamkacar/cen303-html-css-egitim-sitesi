@@ -142,7 +142,7 @@ Masaüstü görüntüleri 1280 piksel, telefon görüntüleri 390 piksel genişl
 
 ## Yapay zekâ kullanımı beyanı
 
-_(eklenecek)_
+Bu projede yapay zekâ aracı olarak Claude (Anthropic) kullanılmıştır. Sayfa iskeletleri, stil dosyası ve JavaScript kodları yapay zekâ aracı yardımıyla yazılmış; BTK Akademi eğitiminde yazdığım alıştırma kodları incelenip özetlenerek ders içeriklerine dönüştürülmüştür. README ve ekran görüntüleri de yapay zekâ aracı yardımıyla hazırlanmıştır. Projenin konusu, kapsamı ve eklenecek özellikler tarafımdan belirlenmiş; site tarafımdan test edilerek yayına alınmıştır.
 
 ## Yerelde çalıştırma
 
