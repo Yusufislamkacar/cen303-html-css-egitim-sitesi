@@ -7,6 +7,14 @@
 
 BTK Akademi "Web ve Mobil Programlama" eğitimi sırasında hazırladığım HTML ve CSS örneklerini, konu konu gezilebilen, aranabilen ve favorilere eklenebilen bir eğitim sitesine dönüştüren CEN303 final projesi. Yalnızca HTML, CSS ve JavaScript kullanılmıştır (framework/kütüphane yok).
 
+## İçeriklerin kaynağı
+
+Sitedeki 33 dersin kod örnekleri, BTK Akademi "Web ve Mobil Programlama" eğitimini takip ederken kendi yazdığım alıştırma kodlarından hazırlanmıştır. Bu alıştırmaların tamamı ayrı bir GitHub deposunda bulunur:
+
+**BTK Akademi alıştırma kodları:** https://github.com/Yusufislamkacar/WEB-ve-Mobil-Programlama-BTK-Akademi-Odevi
+
+Her dersin hangi alıştırma dosyasına dayandığı, ders sayfasında ("BTK Akademi kaynak dosyası") ve `data/dersler.json` içindeki `kaynak` alanında yazar. Kodlar siteye aktarılırken tek dosyada çalışacak şekilde düzenlendi, Türkçe açıklamalar eklendi ve bazı hatalar düzeltildi (ör. `absolute` konumlandırma örneği). Sitenin alt bilgisinde de bu depoya bağlantı vardır.
+
 ## Klasör yapısı
 
 ```
