@@ -1,6 +1,6 @@
 # HTML & CSS Eğitim Sitesi
 
-- **Canlı site:** _(yayına alındığında eklenecek)_
+- **Canlı site:** https://yusufislamkacar.github.io/cen303-html-css-egitim-sitesi/
 - **GitHub deposu:** https://github.com/Yusufislamkacar/cen303-html-css-egitim-sitesi
 
 ## Amaç
