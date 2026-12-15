@@ -52,12 +52,23 @@
       </header>
 
       <section class="ders-bolumu" aria-labelledby="kod-baslik">
-        <h2 id="kod-baslik">Kod örneği</h2>
-        <pre class="kod-blogu"><code id="ders-kod"></code></pre>
+        <div class="bolum-ust">
+          <h2 id="kod-baslik">Kod editörü</h2>
+          <div class="editor-dugmeleri">
+            <button class="kucuk-buton" id="kopyala-dugmesi" type="button">Kopyala</button>
+            <button class="kucuk-buton" id="sifirla-dugmesi" type="button" disabled>Sıfırla</button>
+          </div>
+        </div>
+        <textarea class="kod-editoru" id="ders-kod" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="kod-baslik" aria-describedby="editor-ipucu"></textarea>
+        <p class="editor-ipucu" id="editor-ipucu">Kodu değiştir, önizleme kendiliğinden güncellenir. Değişikliklerin bu tarayıcıda saklanır. Tab boşluk ekler; editörden çıkmak için önce Esc, sonra Tab'a bas.</p>
+        <p class="editor-durum" id="editor-durum" role="status" aria-live="polite"></p>
       </section>
 
       <section class="ders-bolumu" aria-labelledby="onizleme-baslik">
-        <h2 id="onizleme-baslik">Canlı önizleme</h2>
+        <div class="bolum-ust">
+          <h2 id="onizleme-baslik">Canlı önizleme</h2>
+        </div>
+        <!-- Betikler kapalı: kullanıcının yazdığı kod yalnızca HTML/CSS olarak çalışır -->
         <iframe class="onizleme" id="ders-onizleme" title="Kod örneğinin canlı önizlemesi" sandbox="allow-same-origin"></iframe>
       </section>
     </article>

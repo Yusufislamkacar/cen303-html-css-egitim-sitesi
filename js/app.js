@@ -1,6 +1,8 @@
 const VERI_ADRESI = "data/dersler.json";
 const TEMA_ANAHTARI = "tema";
 const FAVORI_ANAHTARI = "favoriDersler";
+const TASLAK_ONEKI = "kodTaslagi:";
+const ONIZLEME_GECIKMESI_MS = 300;
 
 const KATEGORI_ADLARI = {
   html: "HTML Temelleri",
@@ -248,6 +250,80 @@ function onizlemeBaglantilariniYonet(cerceve) {
   });
 }
 
+function kodEditorunuHazirla(ders) {
+  const editor = document.getElementById("ders-kod");
+  const onizleme = document.getElementById("ders-onizleme");
+  const sifirlaDugmesi = document.getElementById("sifirla-dugmesi");
+  const kopyalaDugmesi = document.getElementById("kopyala-dugmesi");
+  const editorDurumu = document.getElementById("editor-durum");
+  const taslakAnahtari = TASLAK_ONEKI + ders.id;
+
+  let bekleyenGuncelleme;
+  let tabIleCikilacak = false;
+
+  function onizlemeyiGuncelle() {
+    onizleme.srcdoc = editor.value;
+    const degistirildi = editor.value !== ders.kod;
+    if (degistirildi) {
+      localStorage.setItem(taslakAnahtari, editor.value);
+    } else {
+      localStorage.removeItem(taslakAnahtari);
+    }
+    sifirlaDugmesi.disabled = !degistirildi;
+  }
+
+  onizlemeBaglantilariniYonet(onizleme);
+
+  const kayitliTaslak = localStorage.getItem(taslakAnahtari);
+  editor.value = kayitliTaslak ?? ders.kod;
+  onizlemeyiGuncelle();
+  if (kayitliTaslak !== null) {
+    editorDurumu.textContent = "Daha önce yaptığın değişiklikler yüklendi. Orijinal kod için Sıfırla'ya bas.";
+  }
+
+  // Her tuşta değil, yazmaya ara verince güncellenir; böylece önizleme sürekli yeniden yüklenmez.
+  editor.addEventListener("input", () => {
+    clearTimeout(bekleyenGuncelleme);
+    bekleyenGuncelleme = setTimeout(onizlemeyiGuncelle, ONIZLEME_GECIKMESI_MS);
+  });
+
+  // Tab girinti ekler; klavye kullanıcısı editörde sıkışmasın diye Esc'den sonraki Tab odağı dışarı taşır.
+  editor.addEventListener("keydown", (olay) => {
+    if (olay.key === "Escape") {
+      tabIleCikilacak = true;
+      return;
+    }
+    if (olay.key === "Tab" && !olay.shiftKey && !tabIleCikilacak) {
+      olay.preventDefault();
+      editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");
+      editor.dispatchEvent(new Event("input"));
+    }
+    tabIleCikilacak = false;
+  });
+
+  sifirlaDugmesi.addEventListener("click", () => {
+    if (!confirm("Yaptığın değişiklikler silinip orijinal koda dönülsün mü?")) {
+      return;
+    }
+    clearTimeout(bekleyenGuncelleme);
+    editor.value = ders.kod;
+    onizlemeyiGuncelle();
+    editorDurumu.textContent = "Orijinal koda dönüldü.";
+    editor.focus();
+  });
+
+  kopyalaDugmesi.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(editor.value);
+      editorDurumu.textContent = "Kod panoya kopyalandı.";
+    } catch {
+      editor.focus();
+      editor.select();
+      editorDurumu.textContent = "Tarayıcı panoya erişime izin vermedi; kod seçildi, Ctrl+C ile kopyalayabilirsin.";
+    }
+  });
+}
+
 function favoriDugmesiniGuncelle(dugme, favoriMi) {
   dugme.setAttribute("aria-pressed", String(favoriMi));
   dugme.textContent = favoriMi ? "★ Favorilerden çıkar" : "☆ Favorilere ekle";
@@ -287,10 +363,7 @@ async function dersDetayiniHazirla() {
   document.getElementById("ders-baslik").textContent = ders.baslik;
   document.getElementById("ders-aciklama").textContent = ders.aciklama;
   document.getElementById("ders-kaynak").textContent = ders.kaynak;
-  document.getElementById("ders-kod").textContent = ders.kod;
-  const onizleme = document.getElementById("ders-onizleme");
-  onizlemeBaglantilariniYonet(onizleme);
-  onizleme.srcdoc = ders.kod;
+  kodEditorunuHazirla(ders);
 
   const favoriDugmesi = document.getElementById("favori-dugmesi");
   favoriDugmesiniGuncelle(favoriDugmesi, favorileriGetir().includes(ders.id));

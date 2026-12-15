@@ -28,7 +28,7 @@ html-css-egitim-sitesi/
 |---|---|
 | `index.html` | Tanıtım bölümü, 5 konu kartı ve sitenin nasıl kullanılacağı. |
 | `dersler.html` | Tüm dersler; arama kutusu, kategori filtresi ve "sadece favoriler" seçeneği. |
-| `ders.html` | Seçilen dersin açıklaması, kod örneği ve canlı önizlemesi; favorilere ekleme düğmesi. |
+| `ders.html` | Seçilen dersin açıklaması ve favorilere ekleme düğmesi. Kod örneği düzenlenebilir bir editörde açılır; kullanıcı kodu değiştirdikçe canlı önizleme güncellenir. Sıfırla ve Kopyala düğmeleri vardır, değişiklikler ders başına saklanır. |
 | `iletisim.html` | Doğrulamalı iletişim formu (ad, e-posta, konu, mesaj). |
 
 Tüm sayfalarda aynı üst menü (`header` + `nav`), `main` ve `footer` bulunur.
@@ -50,7 +50,9 @@ Harici bir API kullanılmadı; API anahtarı yoktur. Ders içerikleri projedeki 
 | `kaynak` | Dersin dayandığı BTK Akademi alıştırma dosyası |
 | `kod` | Kod örneği; ders sayfasında hem metin olarak hem de canlı önizlemede gösterilir |
 
-`localStorage` iki bilgi saklar: tema tercihi (`tema`) ve favori dersler (`favoriDersler`).
+`localStorage` üç bilgi saklar: tema tercihi (`tema`), favori dersler (`favoriDersler`) ve kod editöründe değiştirilen kodlar (`kodTaslagi:<ders-id>`).
+
+Kod editöründeki önizleme `sandbox="allow-same-origin"` ayarlı bir `iframe` içinde çalışır; `allow-scripts` verilmediği için kullanıcının yazdığı `<script>` etiketleri ve `onerror` gibi olay nitelikleri çalışmaz, yalnızca HTML ve CSS işlenir.
 
 İletişim formu bir sunucuya veri göndermez; doğrulama ve geri bildirim tarayıcıda yapılır.
 

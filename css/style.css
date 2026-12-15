@@ -676,27 +676,87 @@ textarea {
   min-width: 0;
 }
 
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
 .ders-bolumu h2 {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-size: 1.25rem;
 }
 
-.kod-blogu {
-  margin: 0;
+.editor-dugmeleri {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.kucuk-buton {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--renk-kenar);
+  border-radius: 999px;
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--gecis), color var(--gecis);
+}
+
+.kucuk-buton:hover:not(:disabled),
+.kucuk-buton:focus-visible {
+  border-color: var(--renk-ana);
+  color: var(--renk-ana);
+}
+
+.kucuk-buton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kod-editoru {
+  display: block;
+  height: 380px;
+  min-height: 200px;
   padding: 1.25rem;
-  overflow-x: auto;
   border-radius: var(--kose);
   background: var(--renk-kod-arka);
   color: var(--renk-kod-metin);
+  caret-color: var(--renk-favori);
   font-family: var(--kod-yazi-tipi);
   font-size: 0.9rem;
   line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
   tab-size: 2;
 }
 
+.editor-ipucu,
+.editor-durum {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--renk-metin-soluk);
+}
+
+.editor-durum {
+  font-weight: 600;
+  color: var(--renk-basari);
+}
+
+.editor-durum:empty {
+  display: none;
+}
+
 .onizleme {
+  display: block;
   width: 100%;
-  min-height: 320px;
+  height: 380px;
   border: 1px solid var(--renk-kenar);
   border-radius: var(--kose);
   background: #ffffff;
