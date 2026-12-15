@@ -523,10 +523,6 @@ a:hover {
   gap: 0.35rem;
 }
 
-.filtre-alani {
-  flex: 1 1 220px;
-}
-
 label {
   font-weight: 600;
   font-size: 0.95rem;
@@ -858,6 +854,11 @@ textarea {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-end;
+  }
+
+  /* Yan yana dizilince her alan en az 220px genişlikte olur (telefonda alt alta dizildiği için uygulanmaz) */
+  .filtre-alani {
+    flex: 1 1 220px;
   }
 
   .footer-ic {
